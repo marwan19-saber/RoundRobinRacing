@@ -1,0 +1,9 @@
+# build output
+out/
+*.class
+
+# personal IntelliJ files (keep modules.xml, misc.xml, runConfigurations)
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/tasks.xml

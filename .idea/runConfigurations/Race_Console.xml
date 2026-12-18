@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Race (console)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="racing.Main" />
+    <module name="RoundRobinRacing" />
+    <option name="PROGRAM_PARAMETERS" value="--cars 4 --quantum 300" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
