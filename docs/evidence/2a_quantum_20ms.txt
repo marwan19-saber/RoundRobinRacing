@@ -1,0 +1,558 @@
+==================================================================
+              ROUND-ROBIN RACING GAME  -  CSE233
+==================================================================
+Finish line      : 100 units
+Time quantum     : 20 ms per turn (= 1 movement ticks of 20 ms)
+End condition    : all cars finish the race
+Random events    : off
+Weather thread   : off
+Boost zones      : off
+Seed             : 1
+------------------------------------------------------------------
+ ID  Car      Speed/tick  Start pos  Max per quantum
+  0  Falcon      5.0         0.0        5.0
+  1  Viper       4.0         0.0        4.0
+  2  Comet       6.0         0.0        6.0
+==================================================================
+[cycle  1 | turn   0] ===== CYCLE 1 =====
+[cycle  1 | turn   1] Falcon  START turn  (pos   0.0, x1.0, Clear)
+[cycle  1 | turn   1] Falcon  END   turn  (pos   5.0)
+
+--- Cycle 1 | Turn 1 | Weather: Clear ---
+ Falcon  |==>                                               |   5.0  WAITING
+ Viper   |                                                  |   0.0  WAITING
+ Comet   |                                                  |   0.0  WAITING
+[cycle  1 | turn   2] Viper   START turn  (pos   0.0, x1.0, Clear)
+[cycle  1 | turn   2] Viper   END   turn  (pos   4.0)
+
+--- Cycle 1 | Turn 2 | Weather: Clear ---
+ Falcon  |==>                                               |   5.0  WAITING
+ Viper   |=>                                                |   4.0  WAITING
+ Comet   |                                                  |   0.0  WAITING
+[cycle  1 | turn   3] Comet   START turn  (pos   0.0, x1.0, Clear)
+[cycle  1 | turn   3] Comet   END   turn  (pos   6.0)
+
+--- Cycle 1 | Turn 3 | Weather: Clear ---
+ Falcon  |==>                                               |   5.0  WAITING
+ Viper   |=>                                                |   4.0  WAITING
+ Comet   |==>                                               |   6.0  WAITING
+[cycle  2 | turn   3] ===== CYCLE 2 =====
+[cycle  2 | turn   4] Falcon  START turn  (pos   5.0, x1.0, Clear)
+[cycle  2 | turn   4] Falcon  END   turn  (pos  10.0)
+
+--- Cycle 2 | Turn 4 | Weather: Clear ---
+ Falcon  |====>                                             |  10.0  WAITING
+ Viper   |=>                                                |   4.0  WAITING
+ Comet   |==>                                               |   6.0  WAITING
+[cycle  2 | turn   5] Viper   START turn  (pos   4.0, x1.0, Clear)
+[cycle  2 | turn   5] Viper   END   turn  (pos   8.0)
+
+--- Cycle 2 | Turn 5 | Weather: Clear ---
+ Falcon  |====>                                             |  10.0  WAITING
+ Viper   |===>                                              |   8.0  WAITING
+ Comet   |==>                                               |   6.0  WAITING
+[cycle  2 | turn   6] Comet   START turn  (pos   6.0, x1.0, Clear)
+[cycle  2 | turn   6] Comet   END   turn  (pos  12.0)
+
+--- Cycle 2 | Turn 6 | Weather: Clear ---
+ Falcon  |====>                                             |  10.0  WAITING
+ Viper   |===>                                              |   8.0  WAITING
+ Comet   |=====>                                            |  12.0  WAITING
+[cycle  3 | turn   6] ===== CYCLE 3 =====
+[cycle  3 | turn   7] Falcon  START turn  (pos  10.0, x1.0, Clear)
+[cycle  3 | turn   7] Falcon  END   turn  (pos  15.0)
+
+--- Cycle 3 | Turn 7 | Weather: Clear ---
+ Falcon  |=======>                                          |  15.0  WAITING
+ Viper   |===>                                              |   8.0  WAITING
+ Comet   |=====>                                            |  12.0  WAITING
+[cycle  3 | turn   8] Viper   START turn  (pos   8.0, x1.0, Clear)
+[cycle  3 | turn   8] Viper   END   turn  (pos  12.0)
+
+--- Cycle 3 | Turn 8 | Weather: Clear ---
+ Falcon  |=======>                                          |  15.0  WAITING
+ Viper   |=====>                                            |  12.0  WAITING
+ Comet   |=====>                                            |  12.0  WAITING
+[cycle  3 | turn   9] Comet   START turn  (pos  12.0, x1.0, Clear)
+[cycle  3 | turn   9] Comet   END   turn  (pos  18.0)
+
+--- Cycle 3 | Turn 9 | Weather: Clear ---
+ Falcon  |=======>                                          |  15.0  WAITING
+ Viper   |=====>                                            |  12.0  WAITING
+ Comet   |========>                                         |  18.0  WAITING
+[cycle  4 | turn   9] ===== CYCLE 4 =====
+[cycle  4 | turn  10] Falcon  START turn  (pos  15.0, x1.0, Clear)
+[cycle  4 | turn  10] Falcon  END   turn  (pos  20.0)
+
+--- Cycle 4 | Turn 10 | Weather: Clear ---
+ Falcon  |=========>                                        |  20.0  WAITING
+ Viper   |=====>                                            |  12.0  WAITING
+ Comet   |========>                                         |  18.0  WAITING
+[cycle  4 | turn  11] Viper   START turn  (pos  12.0, x1.0, Clear)
+[cycle  4 | turn  11] Viper   END   turn  (pos  16.0)
+
+--- Cycle 4 | Turn 11 | Weather: Clear ---
+ Falcon  |=========>                                        |  20.0  WAITING
+ Viper   |=======>                                          |  16.0  WAITING
+ Comet   |========>                                         |  18.0  WAITING
+[cycle  4 | turn  12] Comet   START turn  (pos  18.0, x1.0, Clear)
+[cycle  4 | turn  12] Comet   END   turn  (pos  24.0)
+
+--- Cycle 4 | Turn 12 | Weather: Clear ---
+ Falcon  |=========>                                        |  20.0  WAITING
+ Viper   |=======>                                          |  16.0  WAITING
+ Comet   |===========>                                      |  24.0  WAITING
+[cycle  5 | turn  12] ===== CYCLE 5 =====
+[cycle  5 | turn  13] Falcon  START turn  (pos  20.0, x1.0, Clear)
+[cycle  5 | turn  13] Falcon  END   turn  (pos  25.0)
+
+--- Cycle 5 | Turn 13 | Weather: Clear ---
+ Falcon  |============>                                     |  25.0  WAITING
+ Viper   |=======>                                          |  16.0  WAITING
+ Comet   |===========>                                      |  24.0  WAITING
+[cycle  5 | turn  14] Viper   START turn  (pos  16.0, x1.0, Clear)
+[cycle  5 | turn  14] Viper   END   turn  (pos  20.0)
+
+--- Cycle 5 | Turn 14 | Weather: Clear ---
+ Falcon  |============>                                     |  25.0  WAITING
+ Viper   |=========>                                        |  20.0  WAITING
+ Comet   |===========>                                      |  24.0  WAITING
+[cycle  5 | turn  15] Comet   START turn  (pos  24.0, x1.0, Clear)
+[cycle  5 | turn  15] Comet   END   turn  (pos  30.0)
+
+--- Cycle 5 | Turn 15 | Weather: Clear ---
+ Falcon  |============>                                     |  25.0  WAITING
+ Viper   |=========>                                        |  20.0  WAITING
+ Comet   |==============>                                   |  30.0  WAITING
+[cycle  6 | turn  15] ===== CYCLE 6 =====
+[cycle  6 | turn  16] Falcon  START turn  (pos  25.0, x1.0, Clear)
+[cycle  6 | turn  16] Falcon  END   turn  (pos  30.0)
+
+--- Cycle 6 | Turn 16 | Weather: Clear ---
+ Falcon  |==============>                                   |  30.0  WAITING
+ Viper   |=========>                                        |  20.0  WAITING
+ Comet   |==============>                                   |  30.0  WAITING
+[cycle  6 | turn  17] Viper   START turn  (pos  20.0, x1.0, Clear)
+[cycle  6 | turn  17] Viper   END   turn  (pos  24.0)
+
+--- Cycle 6 | Turn 17 | Weather: Clear ---
+ Falcon  |==============>                                   |  30.0  WAITING
+ Viper   |===========>                                      |  24.0  WAITING
+ Comet   |==============>                                   |  30.0  WAITING
+[cycle  6 | turn  18] Comet   START turn  (pos  30.0, x1.0, Clear)
+[cycle  6 | turn  18] Comet   END   turn  (pos  36.0)
+
+--- Cycle 6 | Turn 18 | Weather: Clear ---
+ Falcon  |==============>                                   |  30.0  WAITING
+ Viper   |===========>                                      |  24.0  WAITING
+ Comet   |=================>                                |  36.0  WAITING
+[cycle  7 | turn  18] ===== CYCLE 7 =====
+[cycle  7 | turn  19] Falcon  START turn  (pos  30.0, x1.0, Clear)
+[cycle  7 | turn  19] Falcon  END   turn  (pos  35.0)
+
+--- Cycle 7 | Turn 19 | Weather: Clear ---
+ Falcon  |=================>                                |  35.0  WAITING
+ Viper   |===========>                                      |  24.0  WAITING
+ Comet   |=================>                                |  36.0  WAITING
+[cycle  7 | turn  20] Viper   START turn  (pos  24.0, x1.0, Clear)
+[cycle  7 | turn  20] Viper   END   turn  (pos  28.0)
+
+--- Cycle 7 | Turn 20 | Weather: Clear ---
+ Falcon  |=================>                                |  35.0  WAITING
+ Viper   |=============>                                    |  28.0  WAITING
+ Comet   |=================>                                |  36.0  WAITING
+[cycle  7 | turn  21] Comet   START turn  (pos  36.0, x1.0, Clear)
+[cycle  7 | turn  21] Comet   END   turn  (pos  42.0)
+
+--- Cycle 7 | Turn 21 | Weather: Clear ---
+ Falcon  |=================>                                |  35.0  WAITING
+ Viper   |=============>                                    |  28.0  WAITING
+ Comet   |====================>                             |  42.0  WAITING
+[cycle  8 | turn  21] ===== CYCLE 8 =====
+[cycle  8 | turn  22] Falcon  START turn  (pos  35.0, x1.0, Clear)
+[cycle  8 | turn  22] Falcon  END   turn  (pos  40.0)
+
+--- Cycle 8 | Turn 22 | Weather: Clear ---
+ Falcon  |===================>                              |  40.0  WAITING
+ Viper   |=============>                                    |  28.0  WAITING
+ Comet   |====================>                             |  42.0  WAITING
+[cycle  8 | turn  23] Viper   START turn  (pos  28.0, x1.0, Clear)
+[cycle  8 | turn  23] Viper   END   turn  (pos  32.0)
+
+--- Cycle 8 | Turn 23 | Weather: Clear ---
+ Falcon  |===================>                              |  40.0  WAITING
+ Viper   |===============>                                  |  32.0  WAITING
+ Comet   |====================>                             |  42.0  WAITING
+[cycle  8 | turn  24] Comet   START turn  (pos  42.0, x1.0, Clear)
+[cycle  8 | turn  24] Comet   END   turn  (pos  48.0)
+
+--- Cycle 8 | Turn 24 | Weather: Clear ---
+ Falcon  |===================>                              |  40.0  WAITING
+ Viper   |===============>                                  |  32.0  WAITING
+ Comet   |=======================>                          |  48.0  WAITING
+[cycle  9 | turn  24] ===== CYCLE 9 =====
+[cycle  9 | turn  25] Falcon  START turn  (pos  40.0, x1.0, Clear)
+[cycle  9 | turn  25] Falcon  END   turn  (pos  45.0)
+
+--- Cycle 9 | Turn 25 | Weather: Clear ---
+ Falcon  |======================>                           |  45.0  WAITING
+ Viper   |===============>                                  |  32.0  WAITING
+ Comet   |=======================>                          |  48.0  WAITING
+[cycle  9 | turn  26] Viper   START turn  (pos  32.0, x1.0, Clear)
+[cycle  9 | turn  26] Viper   END   turn  (pos  36.0)
+
+--- Cycle 9 | Turn 26 | Weather: Clear ---
+ Falcon  |======================>                           |  45.0  WAITING
+ Viper   |=================>                                |  36.0  WAITING
+ Comet   |=======================>                          |  48.0  WAITING
+[cycle  9 | turn  27] Comet   START turn  (pos  48.0, x1.0, Clear)
+[cycle  9 | turn  27] Comet   END   turn  (pos  54.0)
+
+--- Cycle 9 | Turn 27 | Weather: Clear ---
+ Falcon  |======================>                           |  45.0  WAITING
+ Viper   |=================>                                |  36.0  WAITING
+ Comet   |==========================>                       |  54.0  WAITING
+[cycle 10 | turn  27] ===== CYCLE 10 =====
+[cycle 10 | turn  28] Falcon  START turn  (pos  45.0, x1.0, Clear)
+[cycle 10 | turn  28] Falcon  END   turn  (pos  50.0)
+
+--- Cycle 10 | Turn 28 | Weather: Clear ---
+ Falcon  |========================>                         |  50.0  WAITING
+ Viper   |=================>                                |  36.0  WAITING
+ Comet   |==========================>                       |  54.0  WAITING
+[cycle 10 | turn  29] Viper   START turn  (pos  36.0, x1.0, Clear)
+[cycle 10 | turn  29] Viper   END   turn  (pos  40.0)
+
+--- Cycle 10 | Turn 29 | Weather: Clear ---
+ Falcon  |========================>                         |  50.0  WAITING
+ Viper   |===================>                              |  40.0  WAITING
+ Comet   |==========================>                       |  54.0  WAITING
+[cycle 10 | turn  30] Comet   START turn  (pos  54.0, x1.0, Clear)
+[cycle 10 | turn  30] Comet   END   turn  (pos  60.0)
+
+--- Cycle 10 | Turn 30 | Weather: Clear ---
+ Falcon  |========================>                         |  50.0  WAITING
+ Viper   |===================>                              |  40.0  WAITING
+ Comet   |=============================>                    |  60.0  WAITING
+[cycle 11 | turn  30] ===== CYCLE 11 =====
+[cycle 11 | turn  31] Falcon  START turn  (pos  50.0, x1.0, Clear)
+[cycle 11 | turn  31] Falcon  END   turn  (pos  55.0)
+
+--- Cycle 11 | Turn 31 | Weather: Clear ---
+ Falcon  |===========================>                      |  55.0  WAITING
+ Viper   |===================>                              |  40.0  WAITING
+ Comet   |=============================>                    |  60.0  WAITING
+[cycle 11 | turn  32] Viper   START turn  (pos  40.0, x1.0, Clear)
+[cycle 11 | turn  32] Viper   END   turn  (pos  44.0)
+
+--- Cycle 11 | Turn 32 | Weather: Clear ---
+ Falcon  |===========================>                      |  55.0  WAITING
+ Viper   |=====================>                            |  44.0  WAITING
+ Comet   |=============================>                    |  60.0  WAITING
+[cycle 11 | turn  33] Comet   START turn  (pos  60.0, x1.0, Clear)
+[cycle 11 | turn  33] Comet   END   turn  (pos  66.0)
+
+--- Cycle 11 | Turn 33 | Weather: Clear ---
+ Falcon  |===========================>                      |  55.0  WAITING
+ Viper   |=====================>                            |  44.0  WAITING
+ Comet   |================================>                 |  66.0  WAITING
+[cycle 12 | turn  33] ===== CYCLE 12 =====
+[cycle 12 | turn  34] Falcon  START turn  (pos  55.0, x1.0, Clear)
+[cycle 12 | turn  34] Falcon  END   turn  (pos  60.0)
+
+--- Cycle 12 | Turn 34 | Weather: Clear ---
+ Falcon  |=============================>                    |  60.0  WAITING
+ Viper   |=====================>                            |  44.0  WAITING
+ Comet   |================================>                 |  66.0  WAITING
+[cycle 12 | turn  35] Viper   START turn  (pos  44.0, x1.0, Clear)
+[cycle 12 | turn  35] Viper   END   turn  (pos  48.0)
+
+--- Cycle 12 | Turn 35 | Weather: Clear ---
+ Falcon  |=============================>                    |  60.0  WAITING
+ Viper   |=======================>                          |  48.0  WAITING
+ Comet   |================================>                 |  66.0  WAITING
+[cycle 12 | turn  36] Comet   START turn  (pos  66.0, x1.0, Clear)
+[cycle 12 | turn  36] Comet   END   turn  (pos  72.0)
+
+--- Cycle 12 | Turn 36 | Weather: Clear ---
+ Falcon  |=============================>                    |  60.0  WAITING
+ Viper   |=======================>                          |  48.0  WAITING
+ Comet   |===================================>              |  72.0  WAITING
+[cycle 13 | turn  36] ===== CYCLE 13 =====
+[cycle 13 | turn  37] Falcon  START turn  (pos  60.0, x1.0, Clear)
+[cycle 13 | turn  37] Falcon  END   turn  (pos  65.0)
+
+--- Cycle 13 | Turn 37 | Weather: Clear ---
+ Falcon  |================================>                 |  65.0  WAITING
+ Viper   |=======================>                          |  48.0  WAITING
+ Comet   |===================================>              |  72.0  WAITING
+[cycle 13 | turn  38] Viper   START turn  (pos  48.0, x1.0, Clear)
+[cycle 13 | turn  38] Viper   END   turn  (pos  52.0)
+
+--- Cycle 13 | Turn 38 | Weather: Clear ---
+ Falcon  |================================>                 |  65.0  WAITING
+ Viper   |=========================>                        |  52.0  WAITING
+ Comet   |===================================>              |  72.0  WAITING
+[cycle 13 | turn  39] Comet   START turn  (pos  72.0, x1.0, Clear)
+[cycle 13 | turn  39] Comet   END   turn  (pos  78.0)
+
+--- Cycle 13 | Turn 39 | Weather: Clear ---
+ Falcon  |================================>                 |  65.0  WAITING
+ Viper   |=========================>                        |  52.0  WAITING
+ Comet   |======================================>           |  78.0  WAITING
+[cycle 14 | turn  39] ===== CYCLE 14 =====
+[cycle 14 | turn  40] Falcon  START turn  (pos  65.0, x1.0, Clear)
+[cycle 14 | turn  40] Falcon  END   turn  (pos  70.0)
+
+--- Cycle 14 | Turn 40 | Weather: Clear ---
+ Falcon  |==================================>               |  70.0  WAITING
+ Viper   |=========================>                        |  52.0  WAITING
+ Comet   |======================================>           |  78.0  WAITING
+[cycle 14 | turn  41] Viper   START turn  (pos  52.0, x1.0, Clear)
+[cycle 14 | turn  41] Viper   END   turn  (pos  56.0)
+
+--- Cycle 14 | Turn 41 | Weather: Clear ---
+ Falcon  |==================================>               |  70.0  WAITING
+ Viper   |===========================>                      |  56.0  WAITING
+ Comet   |======================================>           |  78.0  WAITING
+[cycle 14 | turn  42] Comet   START turn  (pos  78.0, x1.0, Clear)
+[cycle 14 | turn  42] Comet   END   turn  (pos  84.0)
+
+--- Cycle 14 | Turn 42 | Weather: Clear ---
+ Falcon  |==================================>               |  70.0  WAITING
+ Viper   |===========================>                      |  56.0  WAITING
+ Comet   |=========================================>        |  84.0  WAITING
+[cycle 15 | turn  42] ===== CYCLE 15 =====
+[cycle 15 | turn  43] Falcon  START turn  (pos  70.0, x1.0, Clear)
+[cycle 15 | turn  43] Falcon  END   turn  (pos  75.0)
+
+--- Cycle 15 | Turn 43 | Weather: Clear ---
+ Falcon  |=====================================>            |  75.0  WAITING
+ Viper   |===========================>                      |  56.0  WAITING
+ Comet   |=========================================>        |  84.0  WAITING
+[cycle 15 | turn  44] Viper   START turn  (pos  56.0, x1.0, Clear)
+[cycle 15 | turn  44] Viper   END   turn  (pos  60.0)
+
+--- Cycle 15 | Turn 44 | Weather: Clear ---
+ Falcon  |=====================================>            |  75.0  WAITING
+ Viper   |=============================>                    |  60.0  WAITING
+ Comet   |=========================================>        |  84.0  WAITING
+[cycle 15 | turn  45] Comet   START turn  (pos  84.0, x1.0, Clear)
+[cycle 15 | turn  45] Comet   END   turn  (pos  90.0)
+
+--- Cycle 15 | Turn 45 | Weather: Clear ---
+ Falcon  |=====================================>            |  75.0  WAITING
+ Viper   |=============================>                    |  60.0  WAITING
+ Comet   |============================================>     |  90.0  WAITING
+[cycle 16 | turn  45] ===== CYCLE 16 =====
+[cycle 16 | turn  46] Falcon  START turn  (pos  75.0, x1.0, Clear)
+[cycle 16 | turn  46] Falcon  END   turn  (pos  80.0)
+
+--- Cycle 16 | Turn 46 | Weather: Clear ---
+ Falcon  |=======================================>          |  80.0  WAITING
+ Viper   |=============================>                    |  60.0  WAITING
+ Comet   |============================================>     |  90.0  WAITING
+[cycle 16 | turn  47] Viper   START turn  (pos  60.0, x1.0, Clear)
+[cycle 16 | turn  47] Viper   END   turn  (pos  64.0)
+
+--- Cycle 16 | Turn 47 | Weather: Clear ---
+ Falcon  |=======================================>          |  80.0  WAITING
+ Viper   |===============================>                  |  64.0  WAITING
+ Comet   |============================================>     |  90.0  WAITING
+[cycle 16 | turn  48] Comet   START turn  (pos  90.0, x1.0, Clear)
+[cycle 16 | turn  48] Comet   END   turn  (pos  96.0)
+
+--- Cycle 16 | Turn 48 | Weather: Clear ---
+ Falcon  |=======================================>          |  80.0  WAITING
+ Viper   |===============================>                  |  64.0  WAITING
+ Comet   |===============================================>  |  96.0  WAITING
+[cycle 17 | turn  48] ===== CYCLE 17 =====
+[cycle 17 | turn  49] Falcon  START turn  (pos  80.0, x1.0, Clear)
+[cycle 17 | turn  49] Falcon  END   turn  (pos  85.0)
+
+--- Cycle 17 | Turn 49 | Weather: Clear ---
+ Falcon  |==========================================>       |  85.0  WAITING
+ Viper   |===============================>                  |  64.0  WAITING
+ Comet   |===============================================>  |  96.0  WAITING
+[cycle 17 | turn  50] Viper   START turn  (pos  64.0, x1.0, Clear)
+[cycle 17 | turn  50] Viper   END   turn  (pos  68.0)
+
+--- Cycle 17 | Turn 50 | Weather: Clear ---
+ Falcon  |==========================================>       |  85.0  WAITING
+ Viper   |=================================>                |  68.0  WAITING
+ Comet   |===============================================>  |  96.0  WAITING
+[cycle 17 | turn  51] Comet   START turn  (pos  96.0, x1.0, Clear)
+[cycle 17 | turn  51] Comet   *** FINISHED in place 1 ***
+[cycle 17 | turn  51] Comet   END   turn  (pos 100.0)
+[cycle 17 | turn  51] WINNER: Comet!
+
+--- Cycle 17 | Turn 51 | Weather: Clear ---
+ Falcon  |==========================================>       |  85.0  WAITING
+ Viper   |=================================>                |  68.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 18 | turn  51] ===== CYCLE 18 =====
+[cycle 18 | turn  52] Falcon  START turn  (pos  85.0, x1.0, Clear)
+[cycle 18 | turn  52] Falcon  END   turn  (pos  90.0)
+
+--- Cycle 18 | Turn 52 | Weather: Clear ---
+ Falcon  |============================================>     |  90.0  WAITING
+ Viper   |=================================>                |  68.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 18 | turn  53] Viper   START turn  (pos  68.0, x1.0, Clear)
+[cycle 18 | turn  53] Viper   END   turn  (pos  72.0)
+
+--- Cycle 18 | Turn 53 | Weather: Clear ---
+ Falcon  |============================================>     |  90.0  WAITING
+ Viper   |===================================>              |  72.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 18 | Turn 53 | Weather: Clear ---
+ Falcon  |============================================>     |  90.0  WAITING
+ Viper   |===================================>              |  72.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 19 | turn  53] ===== CYCLE 19 =====
+[cycle 19 | turn  54] Falcon  START turn  (pos  90.0, x1.0, Clear)
+[cycle 19 | turn  54] Falcon  END   turn  (pos  95.0)
+
+--- Cycle 19 | Turn 54 | Weather: Clear ---
+ Falcon  |===============================================>  |  95.0  WAITING
+ Viper   |===================================>              |  72.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 19 | turn  55] Viper   START turn  (pos  72.0, x1.0, Clear)
+[cycle 19 | turn  55] Viper   END   turn  (pos  76.0)
+
+--- Cycle 19 | Turn 55 | Weather: Clear ---
+ Falcon  |===============================================>  |  95.0  WAITING
+ Viper   |=====================================>            |  76.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 19 | Turn 55 | Weather: Clear ---
+ Falcon  |===============================================>  |  95.0  WAITING
+ Viper   |=====================================>            |  76.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 20 | turn  55] ===== CYCLE 20 =====
+[cycle 20 | turn  56] Falcon  START turn  (pos  95.0, x1.0, Clear)
+[cycle 20 | turn  56] Falcon  *** FINISHED in place 2 ***
+[cycle 20 | turn  56] Falcon  END   turn  (pos 100.0)
+
+--- Cycle 20 | Turn 56 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=====================================>            |  76.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 20 | turn  57] Viper   START turn  (pos  76.0, x1.0, Clear)
+[cycle 20 | turn  57] Viper   END   turn  (pos  80.0)
+
+--- Cycle 20 | Turn 57 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=======================================>          |  80.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 20 | Turn 57 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=======================================>          |  80.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 21 | turn  57] ===== CYCLE 21 =====
+
+--- Cycle 21 | Turn 57 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=======================================>          |  80.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 21 | turn  58] Viper   START turn  (pos  80.0, x1.0, Clear)
+[cycle 21 | turn  58] Viper   END   turn  (pos  84.0)
+
+--- Cycle 21 | Turn 58 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=========================================>        |  84.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 21 | Turn 58 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=========================================>        |  84.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 22 | turn  58] ===== CYCLE 22 =====
+
+--- Cycle 22 | Turn 58 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=========================================>        |  84.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 22 | turn  59] Viper   START turn  (pos  84.0, x1.0, Clear)
+[cycle 22 | turn  59] Viper   END   turn  (pos  88.0)
+
+--- Cycle 22 | Turn 59 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===========================================>      |  88.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 22 | Turn 59 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===========================================>      |  88.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 23 | turn  59] ===== CYCLE 23 =====
+
+--- Cycle 23 | Turn 59 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===========================================>      |  88.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 23 | turn  60] Viper   START turn  (pos  88.0, x1.0, Clear)
+[cycle 23 | turn  60] Viper   END   turn  (pos  92.0)
+
+--- Cycle 23 | Turn 60 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=============================================>    |  92.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 23 | Turn 60 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=============================================>    |  92.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 24 | turn  60] ===== CYCLE 24 =====
+
+--- Cycle 24 | Turn 60 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=============================================>    |  92.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 24 | turn  61] Viper   START turn  (pos  92.0, x1.0, Clear)
+[cycle 24 | turn  61] Viper   END   turn  (pos  96.0)
+
+--- Cycle 24 | Turn 61 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===============================================>  |  96.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 24 | Turn 61 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===============================================>  |  96.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 25 | turn  61] ===== CYCLE 25 =====
+
+--- Cycle 25 | Turn 61 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |===============================================>  |  96.0  WAITING
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 25 | turn  62] Viper   START turn  (pos  96.0, x1.0, Clear)
+[cycle 25 | turn  62] Viper   *** FINISHED in place 3 ***
+[cycle 25 | turn  62] Viper   END   turn  (pos 100.0)
+
+--- Cycle 25 | Turn 62 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=================================================>| 100.0  FINISHED
+ Comet   |=================================================>| 100.0  FINISHED
+
+--- Cycle 25 | Turn 62 | Weather: Clear ---
+ Falcon  |=================================================>| 100.0  FINISHED
+ Viper   |=================================================>| 100.0  FINISHED
+ Comet   |=================================================>| 100.0  FINISHED
+[cycle 25 | turn  62] RACE OVER
+
+==================================================================
+                         FINAL RESULTS
+==================================================================
+Winner: Comet
+Total cycles: 25, total turns: 62
+
+ Place  Car      Final position  Turns  Status
+   1    Comet       100.0         17    FINISHED
+   2    Falcon      100.0         20    FINISHED
+   3    Viper       100.0         25    FINISHED
+==================================================================
+Race 1: all 3 threads joined. Race time 1.6 s.

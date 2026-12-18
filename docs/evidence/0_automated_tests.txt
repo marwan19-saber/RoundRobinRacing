@@ -1,0 +1,17 @@
+      turn order: [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 1, 1]
+PASS  1. Normal race - cyclic turn order            (400 ms)
+      quantum 10 ms -> car0 moves 10.0 units per turn
+      quantum 30 ms -> car0 moves 30.0 units per turn
+PASS  2. Different time quantum                     (5590 ms)
+      turn order: [0, 1, 2, 3, 0, 2, 3, 0, 2, 3, 0, 2, 3, 0, 2, 3, 0, 2, 3, 0, 3, 3]
+PASS  3. Car finishes early - skipped later         (598 ms)
+PASS  4. Simultaneous access - safe updates         (3153 ms)
+      winner Comet after 23 turns; scheduling stopped
+PASS  5. Race termination (winner mode)             (797 ms)
+      joined: [car-Falcon, car-Viper, car-Comet, car-Blaze, car-Storm, weather]
+PASS  6. Thread cleanup                             (1248 ms)
+PASS  7. Bonus features run without deadlock        (8938 ms)
+      paused at turn 2: nothing moved for 250 ms
+PASS  8. Pause / resume and stop while paused       (1524 ms)
+
+8 passed, 0 failed

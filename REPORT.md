@@ -127,13 +127,12 @@ fresh `RaceState`, `Scheduler` and car threads with a new random seed and binds 
 
 A watchdog fails the run if any race takes more than 20 s (deadlock detection).
 
-## 9. Team responsibilities (fill in names)
+## 9. Team members and responsibilities
 
-| Member | Responsibility |
-|---|---|
-| … | Scheduler and Round-Robin logic (`Scheduler`) |
-| … | Car threads and movement rule (`Car`) |
-| … | Shared state and synchronization (`RaceState`) |
-| … | Weather thread and random events (bonus) |
-| … | GUI (`RaceWindow`) |
-| … | Testing (`RaceTests`), README, report, screenshots |
+| Member | ID | Responsibility |
+|---|---|---|
+| Marwan Saber | 24100451 | Round-Robin scheduler and main flow (`Scheduler`, `Main`) |
+| Karim Shabaan | 24100428 | Car threads and movement rule (`Car`, `RaceConfig`) |
+| Haidy Hany | 24100463 | Shared state and synchronization (`RaceState`, `RaceSnapshot`) |
+| Ahmed EL-Gamasy | 24102447 | Bonus features: weather thread, random events, GUI (`WeatherThread`, `RaceWindow`) |
+| Mahmoud Gomaa | 24100447 | Testing and documentation (`RaceTests`, README, report, test evidence) |
