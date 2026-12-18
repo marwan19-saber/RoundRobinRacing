@@ -5,6 +5,28 @@ hands out time quanta in cyclic order. Shared race data is protected by a `Reent
 turn hand-off uses two `Condition` variables (no busy waiting). Console output always works; an
 animated Swing window is available with `--gui`.
 
+## Deliverables
+
+| Document | What it contains |
+|---|---|
+| [Technical_Report.pdf](Technical_Report.pdf) | Full technical report: design, threads, scheduling, synchronization, testing |
+| [REPORT.md](REPORT.md) | Short design report: thread responsibilities, shared variables, synchronization |
+| [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md) | Evidence for all six required test cases, with logs and screenshots |
+| [docs/screenshots/](docs/screenshots/) | Screenshots of the GUI and console showing the Round-Robin order |
+| [docs/Presentation.pptx](docs/Presentation.pptx) | Project presentation slides |
+
+## Team
+
+| Member | ID | Responsibility |
+|---|---|---|
+| Marwan Saber | 24100451 | Round-Robin scheduler and main flow |
+| Karim Shabaan | 24100428 | Car threads and movement rule |
+| Haidy Hany | 24100463 | Shared state and synchronization |
+| Ahmed EL-Gamasy | 24102447 | Weather thread, random events, GUI |
+| Mahmoud Gomaa | 24100447 | Testing and documentation |
+
+Supervised by Dr. Ahmed Younes.
+
 ## Requirements
 
 - JDK 17 or newer (uses records, switch expressions, text blocks). No external libraries.
