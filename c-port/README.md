@@ -13,7 +13,7 @@ C11 + POSIX Threads (`pthreads`) port of [RoundRobinRacing](https://github.com/m
 - `src/console.c` – text track renderer, config header, final results table
 - `src/gui_win.c` – animated Win32 GDI GUI (oval circuit, scheduler dial, timing tower, ticker, pause/stop/new race)
 - `src/main.c` – CLI options (`--gui`, etc.) and interactive setup
-- `test/race_tests.c` – all 8 automated tests ported from `RaceTests.java`
+- `test/race_tests.c` – all 8 automated unit tests
 
 ## Build & Run
 

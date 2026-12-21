@@ -1,16 +1,17 @@
 # Round-Robin Racing Game (CSE233 – Operating Systems)
 
-A race where every car is a Java thread and the **main thread is a Round-Robin scheduler** that
-hands out time quanta in cyclic order. Shared race data is protected by a `ReentrantLock`, and the
-turn hand-off uses two `Condition` variables (no busy waiting). Console output always works; an
-animated Swing window is available with `--gui`.
+A race implemented in **C11 + POSIX Threads (`pthreads`)** where every car is a thread and the
+**main thread is a Round-Robin scheduler** that hands out time quanta in cyclic order. Shared race
+data is protected by a `pthread_mutex_t`, and the turn hand-off uses condition variables
+(`pthread_cond_t`, no busy waiting). Console output always works; an animated **Win32 GDI** window
+is available with `--gui`.
 
 ## Deliverables
 
 | Document | What it contains |
 |---|---|
 | [Technical_Report.pdf](Technical_Report.pdf) | Full technical report: design, threads, scheduling, synchronization, testing |
-| [REPORT.md](REPORT.md) | Short design report: thread responsibilities, shared variables, synchronization |
+| [REPORT.md](REPORT.md) | Design report: thread responsibilities, shared variables, synchronization (C11 + pthreads) |
 | [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md) | Evidence for all six required test cases, with logs and screenshots |
 | [docs/screenshots/](docs/screenshots/) | Screenshots of the GUI and console showing the Round-Robin order |
 | [docs/Presentation.pptx](docs/Presentation.pptx) | Project presentation slides |
@@ -29,52 +30,55 @@ Supervised by Dr. Ahmed Younes.
 
 ## Requirements
 
-- JDK 17 or newer (uses records, switch expressions, text blocks). No external libraries.
-- Any OS. IntelliJ IDEA works out of the box (see below).
+- C11 compiler with pthreads support (e.g., MinGW-w64 `gcc` on Windows, or `gcc`/`clang` on Linux/macOS).
+- Windows GDI (`-lgdi32 -luser32`, built into Windows/MinGW-w64) for the `--gui` animated window.
+- Optional: `make` to use the provided `Makefile`.
 
 ## Project layout
 
 ```
-src/racing/
-  Main.java            entry point, argument parsing / interactive setup; main thread = scheduler
-  Scheduler.java       Round-Robin scheduler (cyclic order, grants quanta, waits for yield, joins threads)
-  Car.java             one car = one thread (Runnable); waits for its turn, moves for one quantum
-  RaceState.java       all shared data + the lock + condition variables
-  RaceConfig.java      configuration (cars, finish line, quantum, bonus switches)
-  WeatherThread.java   bonus: separate thread that changes the weather periodically
-  CarStatus.java       WAITING / RUNNING / BLOCKED / FINISHED
-  Weather.java         CLEAR / RAIN / FOG speed factors
-  RaceSnapshot.java    immutable copy of the state for renderers
-  RaceListener.java    observer interface (GUI)
-  ConsoleRenderer.java text track, configuration and results
-  RaceWindow.java      bonus: animated Swing GUI
-test/racing/
-  RaceTests.java       automated tests for all required test cases (no JUnit needed)
+c-port/
+  Makefile             build rules for app and tests
+  include/
+    racing.h           shared types, enums, constants, and declarations
+  src/
+    main.c             entry point, argument parsing / interactive setup
+    scheduler.c        Round-Robin scheduler (cyclic order, quanta, wait/join)
+    car.c              one car = one pthread; waits for turn, moves one quantum
+    race_state.c       shared state + pthread_mutex_t + pthread_cond_t + snapshots
+    config.c           configuration, validation, SplitMix64 PRNG, time helpers
+    weather.c          bonus: weather thread using pthread_cond_timedwait
+    console.c          text track renderer, configuration and final results
+    gui_win.c          bonus: double-buffered animated Win32 GDI GUI (--gui)
+  test/
+    race_tests.c       8 automated tests for all required test cases
 ```
 
 ## Compile and run (command line)
 
-```
-javac -d out src/racing/*.java
-java -cp out racing.Main                      # interactive setup
-java -cp out racing.Main --cars 4 --quantum 300
-java -cp out racing.Main --gui                # animated window
-```
+From inside `c-port/`:
 
-Run the tests:
-
-```
-javac -d out src/racing/*.java test/racing/*.java
-java -cp out racing.RaceTests
+```sh
+gcc -std=c11 -Wall -Wextra -O2 -Iinclude -pthread src/config.c src/race_state.c src/car.c src/weather.c src/scheduler.c src/console.c src/gui_win.c src/main.c -o round_robin_racing.exe -lm -lgdi32 -luser32
+./round_robin_racing.exe                      # interactive setup
+./round_robin_racing.exe --cars 4 --quantum 300
+./round_robin_racing.exe --gui                # animated Win32 GUI window
 ```
 
-## Run in IntelliJ IDEA
+Build and run the automated tests:
 
-1. File → Open → select this folder.
-2. File → Project Structure → Project → SDK: pick or download a JDK 17+.
-3. Right-click `src` → Mark Directory as → Sources Root. Right-click `test` → Mark Directory as → Test Sources Root.
-4. Open `Main.java` → click the green ▶ next to `main`. For options: Run → Edit Configurations → Program arguments (e.g. `--gui`).
-5. Tests: open `RaceTests.java` → ▶ next to `main`.
+```sh
+gcc -std=c11 -Wall -Wextra -O2 -Iinclude -pthread src/config.c src/race_state.c src/car.c src/weather.c src/scheduler.c src/console.c test/race_tests.c -o race_tests.exe -lm
+./race_tests.exe
+```
+
+Or simply with `make`:
+
+```sh
+make
+./round_robin_racing.exe --gui
+make test
+```
 
 ## Input / options
 
@@ -93,8 +97,8 @@ should finish, and whether to enable the bonus features. Press Enter to keep eac
 | `--no-events` / `--no-weather` / `--no-zones` | disable a bonus feature | all on |
 | `--classic` | disable all bonus features (pure Round-Robin) | |
 | `--weather-period MS` | weather change period | 1500 |
-| `--seed S` | reproducible random events | time |
-| `--gui` | open the animated window | |
+| `--seed S` | reproducible random events (`SplitMix64`) | current time |
+| `--gui` | open the animated Win32 GDI window | |
 | `--quiet` | no per-turn console output | |
 
 **How the quantum is measured:** in milliseconds. A car moves one step every `tick` ms while it holds
@@ -107,19 +111,18 @@ the line. With `--mode winner` the simulation stops immediately after the winner
 ## GUI controls
 
 - **Pause / Resume** button or **Space**: freezes the race. No new turn is granted and the running car stops between two steps; Resume continues exactly where it stopped.
-- **Stop race** button or **Esc**: ends the race after the running car finishes its current quantum.
-- **New race** button or **N** (shown when a race ends or is stopped): starts a fresh race in the same window with new threads and new random events.
-- **M**: toggles reduced motion.
+- **Stop (Esc)** button or **Esc**: ends the race after the running car finishes its current quantum.
+- **New race (N)** button or **N** (shown when a race ends or is stopped): starts a fresh race in the same window with new pthreads and a new random seed.
 - Closing the window stops the race; all threads are joined before exit.
 
 ## Example test commands
 
 | Test case | Command |
 |---|---|
-| Normal race | `java -cp out racing.Main --classic --cars 3` |
-| Different quantum | `java -cp out racing.Main --classic --quantum 100` then `--quantum 600` |
-| Car finishes early | `java -cp out racing.Main --classic --speeds 5,40,4,6` |
-| Race termination | `java -cp out racing.Main --classic --mode winner` |
-| All automated | `java -cp out racing.RaceTests` |
+| Normal race | `./round_robin_racing.exe --classic --cars 3` |
+| Different quantum | `./round_robin_racing.exe --classic --quantum 100` then `--quantum 600` |
+| Car finishes early | `./round_robin_racing.exe --classic --speeds 5,40,4,6` |
+| Race termination | `./round_robin_racing.exe --classic --mode winner` |
+| All automated | `./race_tests.exe` |
 
-See `REPORT.md` for the design, threads, shared variables and synchronization.
+See [REPORT.md](REPORT.md) for the design, threads, shared variables and synchronization.
